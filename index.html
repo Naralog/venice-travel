@@ -3,6 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RNW15NXBBW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RNW15NXBBW');
+  </script>
   <title>베네치아 1박 2일 여행코스 | 부라노섬 후기 — 나라로그</title>
   <meta name="description" content="베네치아 여행 실제 후기. 1박 2일 일정, 메스트레 숙소, 부라노섬, 야경투어까지 핵심 코스 완벽 정리." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -883,6 +891,17 @@
     });
   }, { threshold: 0.1 });
   reveals.forEach(el => io.observe(el));
+
+  // GA4 예약 버튼 클릭 이벤트 추적
+  document.querySelectorAll('.cta-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      gtag('event', 'click_booking', {
+        'event_category': 'CTA',
+        'event_label': this.textContent.trim(),
+        'link_url': this.href
+      });
+    });
+  });
 </script>
 </body>
 </html>
